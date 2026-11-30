@@ -1,0 +1,21 @@
+# Build
+target/
+# Banco H2 local e logs gerados na execução
+data/
+logs/
+*.log
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+# Scripts auxiliares locais
+diag.bat
+diag.log
+commit_msg.txt
+publicar_github.bat
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,47 @@
+@startuml diagrama_casos_de_uso
+title Diagrama de Casos de Uso - Baozi Store API
+left to right direction
+skinparam packageStyle rectangle
+actor "Usuário da API" as U
+rectangle "Sistema Baozi Store - API REST" {
+  usecase "Cadastrar cliente\nPOST /api/clientes" as c1
+  usecase "Listar clientes\nGET /api/clientes" as c2
+  usecase "Consultar cliente por ID\nGET /api/clientes/{id}" as c3
+  usecase "Atualizar cliente\nPUT /api/clientes/{id}" as c4
+  usecase "Excluir cliente\nDELETE /api/clientes/{id}" as c5
+  usecase "Cadastrar produto\nPOST /api/produtos" as p1
+  usecase "Listar produtos\nGET /api/produtos" as p2
+  usecase "Consultar produto por ID\nGET /api/produtos/{id}" as p3
+  usecase "Atualizar produto\nPUT /api/produtos/{id}" as p4
+  usecase "Excluir produto\nDELETE /api/produtos/{id}" as p5
+  usecase "Registrar pedido\nPOST /api/pedidos" as o1
+  usecase "Listar pedidos\nGET /api/pedidos" as o2
+  usecase "Consultar pedido por ID\nGET /api/pedidos/{id}" as o3
+  usecase "Atualizar pedido\nPUT /api/pedidos/{id}" as o4
+  usecase "Excluir pedido\nDELETE /api/pedidos/{id}" as o5
+  usecase "Verificar pedidos vinculados" as i1
+  usecase "Validar cliente e produto" as i2
+  usecase "Verificar produto em estoque" as i3
+}
+U --> c1
+U --> c2
+U --> c3
+U --> c4
+U --> c5
+U --> p1
+U --> p2
+U --> p3
+U --> p4
+U --> p5
+U --> o1
+U --> o2
+U --> o3
+U --> o4
+U --> o5
+c5 ..> i1 : <<include>>
+p5 ..> i1 : <<include>>
+o1 ..> i2 : <<include>>
+o4 ..> i2 : <<include>>
+o1 ..> i3 : <<include>>
+o4 ..> i3 : <<include>>
+@enduml
